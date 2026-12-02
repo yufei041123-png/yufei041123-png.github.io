@@ -1,0 +1,22 @@
+#detailBody .fieldwork .field-method {
+  display:grid; grid-template-columns:minmax(11em,.8fr) minmax(0,1.5fr);
+  column-gap:clamp(24px,6vw,100px); row-gap:0; align-items:baseline;
+}
+#detailBody .field-method :is(h4,p) {
+  margin:0; border-top:1px solid #9caaa8; padding:1.25rem 0 2.25rem;
+}
+#detailBody .field-method h4 {font:550 clamp(22px,2.3vw,38px)/1.22 system-ui,sans-serif}
+#detailBody .field-method p {max-width:33em;line-height:1.85;text-wrap:pretty}
+#detailBody .ns-document figcaption {
+  border-top:1px solid #544650; padding-top:.75em; color:#d8c6d4;
+  font:400 clamp(13px,1vw,16px)/1.65 system-ui,sans-serif;
+}
+#detailBody .ns-document figcaption a {text-underline-offset:.25em;color:inherit}
+#detailBody .pear-note {display:grid;grid-template-columns:1.3fr 1fr;align-items:end;gap:clamp(24px,5vw,80px)}
+#detailBody .pear-note h3 {font:650 clamp(32px,4.5vw,78px)/1.09 system-ui,sans-serif;letter-spacing:-.055em;margin:0}
+#detailBody .pear-note p {max-width:29em;margin:0;line-height:1.85}
+@media(max-width:720px){
+  #detailBody .fieldwork .field-method,#detailBody .pear-note{grid-template-columns:1fr}
+  #detailBody .field-method h4{padding-bottom:.5em}
+  #detailBody .field-method p{padding-top:0;border:0}
+}
