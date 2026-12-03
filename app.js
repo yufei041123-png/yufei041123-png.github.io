@@ -130,7 +130,7 @@ function showDetailAtTop() {
     if (modal.open) modal.scrollTo({top:0,behavior:'instant'});
   });
 }
-const grid=document.querySelector('#projects');let previousFocus;function openProject(i){const w=works[i];previousFocus=document.activeElement;const count=w.img==='cinema'?3:w.img==='yujian'?2:4;document.querySelector('#detailBody').innerHTML=(markProjects[w.img] || ["ui","suyou"].includes(w.img))?reviewMore(w):w.img==="museum"?postcardCase():wayfindingPages[w.img]?wayfindingCase(w):w.img==="yujian"?fieldCase():w.img==="nushu"?nushuExhibit():studies[w.img]?studyCase(w):w.img==='pear'?pearCase():w.img==='suyou'?'<header class="screening-title"><small>短片放映 / 07:47</small><h2>溯游</h2></header><video controls autoplay playsinline preload="metadata" poster="assets/hover-film.webp" src="assets/suyou.mp4"></video>':'<span class="label">'+w.type+' / PROJECT 0'+(i+1)+'</span><h2>'+w.name+'</h2><p>'+w.desc+'</p><img src="assets/'+w.img+('.jpg')+'" class="'+('')+'" alt="'+w.name+'">'+Array.from({length:count},(_,j)=>'<img loading="lazy" src="assets/'+w.img+'-'+(j+1)+'.jpg" alt="'+w.name+' 展示 '+(j+1)+'">').join('');showDetailAtTop();document.body.style.overflow='hidden';if(w.img==='ui')bindGenePrototype(document.querySelector('#detailBody'));if(w.img==='yujian')bindField();if(w.img==='nushu')bindNushu()}function render(f='all'){grid.innerHTML='';works.forEach((w,i)=>{if(f!=='all'&&w.type!==f)return;let b=document.createElement('button');b.className='project project-'+w.img;b.innerHTML='<div class="image-wrap">'+gridCover(w)+' <span class="view-project">'+(w.img==='suyou'?'WATCH FILM':'VIEW PROJECT')+' ↗</span></div><div class="project-meta"><h3>'+w.name+'</h3><span>'+w.type+' / 0'+(i+1)+'</span></div>';b.onclick=()=>{b.focus({preventScroll:true});openProject(i)};grid.append(b)})}render();document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render(b.dataset.filter)});const dialog=document.querySelector('#detail');document.querySelector('.close').onclick=closeProjectMotion;dialog.addEventListener('cancel',event=>{event.preventDefault();closeProjectMotion()});dialog.addEventListener('close',()=>{dialog.querySelector('video')?.pause();document.body.style.overflow='';previousFocus?.focus()});dialog.onclick=e=>{if(e.target===dialog)closeProjectMotion()};const menu=document.querySelector('#menu'),mb=document.querySelector('#menuButton');function toggleMenu(open){menu.hidden=!open;mb.setAttribute('aria-expanded',open);mb.innerHTML=open?'CLOSE <span>−</span>':'MENU <span>＋</span>'}mb.onclick=()=>toggleMenu(menu.hidden);menu.querySelectorAll('a').forEach(a=>a.onclick=()=>toggleMenu(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
+const grid=document.querySelector('#projects');let previousFocus;function openProject(i){const w=works[i];previousFocus=document.activeElement;const count=w.img==='cinema'?3:w.img==='yujian'?2:4;document.querySelector('#detailBody').innerHTML=(markProjects[w.img] || ["ui","suyou"].includes(w.img))?reviewMore(w):w.img==="museum"?postcardCase():wayfindingPages[w.img]?wayfindingCase(w):w.img==="yujian"?fieldCase():w.img==="nushu"?nushuExhibit():studies[w.img]?studyCase(w):w.img==='pear'?pearCase():w.img==='suyou'?'<header class="screening-title"><small>短片放映 / 07:47</small><h2>溯游</h2></header><video controls autoplay playsinline preload="metadata" poster="assets/hover-film.webp" src="assets/suyou.mp4"></video>':'<span class="label">'+w.type+' / PROJECT 0'+(i+1)+'</span><h2>'+w.name+'</h2><p>'+w.desc+'</p><img src="assets/'+w.img+('.jpg')+'" class="'+('')+'" alt="'+w.name+'">'+Array.from({length:count},(_,j)=>'<img loading="lazy" src="assets/'+w.img+'-'+(j+1)+'.jpg" alt="'+w.name+' 展示 '+(j+1)+'">').join('');showDetailAtTop();document.body.style.overflow='hidden';if(w.img==='ui')bindGenePrototype(document.querySelector('#detailBody'));if(w.img==='yujian')bindField();if(w.img==='nushu')bindNushu()}function render(f='all'){grid.innerHTML='';works.forEach((w,i)=>{if(f!=='all'&&w.type!==f)return;let b=document.createElement('button');b.className='project project-'+w.img;b.innerHTML='<div class="image-wrap">'+gridCover(w)+' <span class="view-project">'+(w.img==='suyou'?'WATCH FILM':'VIEW PROJECT')+' ↗</span></div><div class="project-meta"><h3>'+w.name+'</h3><span>'+w.type+' / '+String(i+1).padStart(2,'0')+'</span></div>';b.onclick=()=>{b.focus({preventScroll:true});openProject(i)};grid.append(b)})}render();document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render(b.dataset.filter)});const dialog=document.querySelector('#detail');document.querySelector('.close').onclick=closeProjectMotion;dialog.addEventListener('cancel',event=>{event.preventDefault();closeProjectMotion()});dialog.addEventListener('close',()=>{dialog.querySelector('video')?.pause();document.body.style.overflow='';previousFocus?.focus()});dialog.onclick=e=>{if(e.target===dialog)closeProjectMotion()};const menu=document.querySelector('#menu'),mb=document.querySelector('#menuButton');function toggleMenu(open){menu.hidden=!open;mb.setAttribute('aria-expanded',open);mb.innerHTML=open?'CLOSE <span>−</span>':'MENU <span>＋</span>'}mb.onclick=()=>toggleMenu(menu.hidden);menu.querySelectorAll('a').forEach(a=>a.onclick=()=>toggleMenu(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
 
 const directory = document.querySelector('.disciplines');
 directory.querySelectorAll('[data-discipline]').forEach(link => {
@@ -232,10 +232,10 @@ function bindField(){
  dialog.addEventListener('close',()=>{observer.disconnect();clips.forEach(v=>v.pause())},{once:true});
  root.querySelectorAll('.volume').forEach(bindVolume);
  const pairButtons=[...root.querySelectorAll('.pair-picker button')];
- pairButtons.forEach(b=>b.onclick=()=>{const img=b.querySelector('img'),figure=q('.desk-pair');figure.querySelector('img').src=img.src;figure.querySelector('img').alt=img.alt;figure.querySelector('figcaption').textContent=img.alt;pairButtons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+ pairButtons.forEach(b=>b.onclick=()=>{const img=b.querySelector('img'),figure=q('.desk-pair');figure.querySelector('img').src=img.src;syncCharm();figure.querySelector('img').alt=img.alt;figure.querySelector('figcaption').textContent=img.alt;pairButtons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
  const selected=[],bind=q('.bind'),book=q('.book'),status=q('output');let page=0;
  q('.poem-strip').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=selected.indexOf(b);if(i<0)selected.push(b);else selected.splice(i,1);b.setAttribute('aria-pressed',String(i<0));q('.charm-stage').classList.remove('assembled'); b.querySelector('span').textContent=(i<0?'✓ ':'＋ ')+b.getAttribute('aria-label').replace('选择','');book.hidden=true;bind.disabled=!selected.length;status.textContent='已选 '+selected.length+' 页'};
- function show(){book.querySelector('img').src=selected[page].querySelector('img').src;status.textContent='已装订 · '+(page+1)+' / '+selected.length+(selected.length>1?' · 点击诗页翻到下一张':' · 单页')}
+ function syncCharm(){let c=book.querySelector('.bound-charm');if(!c){c=document.createElement('img');c.className='bound-charm';c.alt='';book.append(c)}const src=q('.desk-pair img').src;c.src=src;const k=Number((src.match(/pair-([012])/ )||[])[1]||0);c.style.setProperty('--pin-x',['-93%','-78%','-72%'][k]);c.style.setProperty('--pin-y',['-7%','-9%','-17%'][k])} function show(){syncCharm();book.querySelector('img').src=selected[page].querySelector('img').src;status.textContent='已装订 · '+(page+1)+' / '+selected.length+(selected.length>1?' · 点击诗页翻到下一张':' · 单页')}
  bind.onclick=()=>{page=0;book.hidden=false;q('.charm-stage').classList.add('assembled');show()};book.onclick=()=>{page=(page+1)%selected.length;show()};
  bindStickers(root,dialog);
  const intro=q('.upward-intro');
@@ -504,4 +504,22 @@ function bindGenePrototype(root) {
     render(event.detail === 0);
   });
   render(false);
+}
+
+{
+  const list = document.getElementById('projects');
+  const mode = document.getElementById('catalogMode');
+  const count = document.getElementById('catalogCount');
+  if (list && mode && count) {
+    function updateCount() {
+      count.textContent = String(list.children.length).padStart(2, '0') + ' 件作品';
+    }
+    mode.onclick = () => {
+      const indexed = list.classList.toggle('as-index');
+      mode.setAttribute('aria-pressed', String(indexed));
+      mode.textContent = indexed ? '返回封面视图' : '目录视图';
+    };
+    updateCount();
+    new MutationObserver(updateCount).observe(list, { childList: true });
+  }
 }
