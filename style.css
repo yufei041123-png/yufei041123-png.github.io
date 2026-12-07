@@ -688,3 +688,5 @@ dialog:has(.study),dialog:has(.screening-title){padding:0}.study{--paper:#f4f2eb
 .work .filters button:focus-visible,.catalog-tools button:focus-visible,#projects .project:focus-visible{outline:2px solid #2514a8;outline-offset:3px}
 @media(min-width:850px){#projects:not(.as-index){align-items:start;row-gap:clamp(44px,6vw,96px)}#projects:not(.as-index)>.project:nth-child(4n+2){margin-top:clamp(24px,4vw,64px)}}
 @media(prefers-reduced-motion:no-preference){.fieldwork .assembled .book>img:first-of-type{transform-origin:9% 11%}.fieldwork .assembled .book:active>img:first-of-type{transform:rotate(5deg);transition:transform .16s ease-out}}
+@media(max-width:760px),(pointer:coarse){.motion-offscreen *,.case-reading .work-ring,.case-reading #projects .project *,.case-reading .pixel-bubbles i{animation-play-state:paused!important}}
+@media(pointer:coarse){.reference-hero .trail-print{display:block;width:30px;height:30px;object-fit:contain;pointer-events:none}}
