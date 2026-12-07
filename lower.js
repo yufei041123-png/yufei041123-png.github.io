@@ -30,3 +30,18 @@ const arrivals = new IntersectionObserver(entries => {
   }
 });
 document.querySelectorAll('.studio-note,.lab-heading,.studio-contact').forEach(el=>arrivals.observe(el));
+document.getElementById('copyWechat')?.addEventListener('click', async function () {
+  const number = this.querySelector('span');
+  const status = this.querySelector('em');
+  try {
+    await navigator.clipboard.writeText(number.textContent);
+    status.textContent = '已复制';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(number);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    status.textContent = '请复制号码';
+  }
+});

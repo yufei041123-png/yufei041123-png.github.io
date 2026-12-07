@@ -690,3 +690,17 @@ dialog:has(.study),dialog:has(.screening-title){padding:0}.study{--paper:#f4f2eb
 @media(prefers-reduced-motion:no-preference){.fieldwork .assembled .book>img:first-of-type{transform-origin:9% 11%}.fieldwork .assembled .book:active>img:first-of-type{transform:rotate(5deg);transition:transform .16s ease-out}}
 @media(max-width:760px),(pointer:coarse){.motion-offscreen *,.case-reading .work-ring,.case-reading #projects .project *,.case-reading .pixel-bubbles i{animation-play-state:paused!important}}
 @media(pointer:coarse){.reference-hero .trail-print{display:block;width:30px;height:30px;object-fit:contain;pointer-events:none}}
+.studio-contact>.contact-lines{position:relative;display:grid;justify-content:stretch;gap:0}.contact-lines p{margin:0 0 1em}.contact-lines>a,.contact-lines>button{display:flex;align-items:baseline;gap:1em;text-align:left;padding:.7em 0;border:0;border-bottom:1px solid #ffffff55;color:inherit;background:transparent;font:500 clamp(17px,3vw,40px)/1.3 Arial,sans-serif;text-decoration:none;cursor:pointer}.contact-lines small,.contact-lines em{font:400 13px/1.4 sans-serif}.contact-lines em{text-decoration:underline}.contact-lines .contact-top{font-size:14px;border:0;justify-self:end}
+.studio-note {display:block;padding-block:clamp(48px,6vw,90px)}
+.studio-note>.dot-label,.studio-note .bio-spread {width:min(100%,850px);margin-inline:auto}
+.studio-note>.dot-label {display:flex;align-items:center}
+.studio-note .bio-spread {display:grid;grid-template-columns:minmax(0, .8fr) minmax(0,1fr);align-items:end;gap:clamp(24px,5vw,76px);margin-top:32px}
+.studio-note .bio-photo {width:100%;height:auto;display:block}
+.studio-note .bio-copy h2 {margin:0 0 12px;font-size:clamp(42px,5.6vw,84px)}
+.bio-copy small {font:400 clamp(14px,1.3vw,18px)/1.5 Arial,sans-serif}
+.studio-note .bio-copy p {margin:clamp(24px,4vw,60px) 0 0;font-size:clamp(15px,1.3vw,18px);line-height:1.65}
+@media(max-width:650px){
+ .studio-note .bio-spread {display:block;margin-top:24px}
+ .studio-note .bio-photo {width:42%;margin-bottom:24px}
+}
+.contact-lines small[lang=en]{display:inline-block;min-width:4ch;font:500 12px/1.4 Consolas,monospace;letter-spacing:.07em}
