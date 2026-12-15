@@ -1,6 +1,6 @@
 
 history.scrollRestoration='manual';
-if(location.hash==='#work') history.replaceState(history.state,'',location.pathname+location.search);
+
 window.addEventListener('pageshow',()=>{if(!location.hash) window.scrollTo({top:0,behavior:'instant'});});
 const works=[{name:'隅见集',en:'GLIMPSES FROM THE EDGE',type:'广告活动视觉设计',img:'yujian',desc:'毕业设计 / 观察力唤醒运动广告设计实践。从日常角落中的事物出发，将扭蛋机、路锥与街头细节提炼为鲜明的图形语言，探索重新观看日常的可能。'},{name:'空港花园邻里中心',en:'A SHARED NEIGHBOURHOOD',type:'空间导视',img:'garden',desc:'工作项目 / 导视视觉方案。以橙色识别、轻量结构与清楚的方向信息，探索社区公共空间中的视觉秩序。画面为方案效果图。'},{name:'REP 咬口',en:'REP 咬口 — VISUAL IDENTITY',type:'品牌视觉',img:'pear',desc:'个人品牌概念设计。以 REP 咬口 字标和包装为核心，展示图形在不同载体上的应用。'},{name:'永定湾公园',en:'A LIGHT TOUCH IN NATURE',type:'空间导视',img:'park',desc:'工作项目 / 公园导视系统方案。以轻盈结构、绿色与白色组织空间信息，探索导视、字体装置与自然环境之间的关系。画面为方案效果图。'},{name:'女书',en:'NÜSHU — VISUAL INFORMATION',type:'文化图形',img:'nushu',desc:'个人作品 / 信息可视化。围绕女书文字与文化，通过字体、图形及信息编排建立视觉叙事。'},{name:'兴港路康养',en:'WAYFINDING WITH WARMTH',type:'空间导视',img:'care',desc:'工作项目 / 康养空间导视方案。从中式造型语言出发，将室内外标识组织为完整系统。画面为方案效果图。'}];
 
@@ -46,7 +46,7 @@ function printLoop() {
     ['clasp', 'post-5-front', 'post-5-back']
   ];
   const scenes = frames.map(([kind, photo, detail]) =>
-    `<span class="roll-frame proof-frame proof-${kind}">${['crown','clasp'].includes(kind) ? `<span class="paper-stock"><img src="assets/${photo}.webp" alt=""></span>` : `<img class="proof-photo" src="assets/${photo}.webp" alt="">`}${detail ? `<span class="proof-crop"><img src="assets/${detail}.webp" alt=""></span>` : ''}</span>`
+    `<span class="roll-frame proof-frame proof-${kind}">${['crown','clasp'].includes(kind) ? `<span class="paper-stock"><img loading="lazy" src="assets/${photo}.webp" alt=""></span>` : `<img loading="lazy" class="proof-photo" src="assets/${photo}.webp" alt="">`}${detail ? `<span class="proof-crop"><img loading="lazy" src="assets/${detail}.webp" alt=""></span>` : ''}</span>`
   );
   return '<span class="print-loop" role="img" aria-label="云物新生五款明信片，纸袋、羽纹、流苏、冠饰与书写面依次闪回">'+scenes.join('')+'</span>';
 }
@@ -86,11 +86,7 @@ function wayfindingCase(work) {
 works.push(markWork('mohuang'),markWork('moxie'));
 function gridCover(w) { if(markProjects[w.img]) return '<img class="mark-grid-cover" src="assets/'+markProjects[w.img].mark+'" alt="'+w.name+'">';
   if (w.img === 'museum') return printLoop();
-  if (w.img === 'yujian') {
-    const frames = ["collection-yujian-3-37.webp", "collection-yujian-3-13.webp", "collection-yujian-3-31.webp", "collection-yujian-3-17.webp"];
-    return '<span class="field-grid-loop" aria-hidden="true">' + frames.map((file,i) =>
-      '<img src="assets/'+file+'" alt="" style="--frame:'+i+'">').join('') + '</span>';
-  }
+  if (w.img === 'yujian') return '<img loading="lazy" decoding="async" src="assets/yujian-line-768.webp" srcset="assets/yujian-line-768.webp 768w, assets/yujian-line-1536.webp 1536w" sizes="(max-width:650px) 100vw, 48vw" alt="树下的隅见集海报">';
   const covers = {"pear": "rep-lineup.webp", "hospital": "way-hospital-20.jpg", "nushu": "grid-nushu.webp", "series": "grid-series.webp", "ui": "grid-ui.webp", "suyou": "grid-film-tank.webp"};
   const file = covers[w.img] || w.img+'-wide.webp';
   return '<img loading="lazy" src="assets/'+file+'" alt="'+w.name+'">';
@@ -130,7 +126,7 @@ function showDetailAtTop() {
     if (modal.open) modal.scrollTo({top:0,behavior:'instant'});
   });
 }
-const grid=document.querySelector('#projects');let previousFocus;function openProject(i){const w=works[i];previousFocus=document.activeElement;const count=w.img==='cinema'?3:w.img==='yujian'?2:4;document.querySelector('#detailBody').innerHTML=(markProjects[w.img] || ["ui","suyou"].includes(w.img))?reviewMore(w):w.img==="museum"?postcardCase():wayfindingPages[w.img]?wayfindingCase(w):w.img==="yujian"?fieldCase():w.img==="nushu"?nushuExhibit():studies[w.img]?studyCase(w):w.img==='pear'?pearCase():w.img==='suyou'?'<header class="screening-title"><small>短片放映 / 07:47</small><h2>溯游</h2></header><video controls autoplay playsinline preload="metadata" poster="assets/hover-film.webp" src="assets/suyou.mp4"></video>':'<span class="label">'+w.type+' / PROJECT 0'+(i+1)+'</span><h2>'+w.name+'</h2><p>'+w.desc+'</p><img src="assets/'+w.img+('.jpg')+'" class="'+('')+'" alt="'+w.name+'">'+Array.from({length:count},(_,j)=>'<img loading="lazy" src="assets/'+w.img+'-'+(j+1)+'.jpg" alt="'+w.name+' 展示 '+(j+1)+'">').join('');showDetailAtTop();document.body.style.overflow='hidden';if(w.img==='ui')bindGenePrototype(document.querySelector('#detailBody'));if(w.img==='yujian')bindField();if(w.img==='nushu')bindNushu()}function render(f='all'){grid.innerHTML='';works.forEach((w,i)=>{if(f!=='all'&&w.type!==f)return;let b=document.createElement('button');b.className='project project-'+w.img;b.innerHTML='<div class="image-wrap">'+gridCover(w)+' <span class="view-project">'+(w.img==='suyou'?'WATCH FILM':'VIEW PROJECT')+' ↗</span></div><div class="project-meta"><h3>'+w.name+'</h3><span>'+w.type+' / '+String(i+1).padStart(2,'0')+'</span></div>';b.onclick=()=>{b.focus({preventScroll:true});openProject(i)};grid.append(b)})}render();document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render(b.dataset.filter)});const dialog=document.querySelector('#detail');document.querySelector('.close').onclick=closeProjectMotion;dialog.addEventListener('cancel',event=>{event.preventDefault();closeProjectMotion()});dialog.addEventListener('close',()=>{dialog.querySelector('video')?.pause();document.body.style.overflow='';previousFocus?.focus()});dialog.onclick=e=>{if(e.target===dialog)closeProjectMotion()};const menu=document.querySelector('#menu'),mb=document.querySelector('#menuButton');function toggleMenu(open){menu.hidden=!open;mb.setAttribute('aria-expanded',open);mb.innerHTML=open?'CLOSE <span>−</span>':'MENU <span>＋</span>'}mb.onclick=()=>toggleMenu(menu.hidden);menu.querySelectorAll('a').forEach(a=>a.onclick=()=>toggleMenu(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
+const grid=document.querySelector('#projects');let previousFocus;function openProject(i){const w=works[i];previousFocus=document.activeElement;const count=w.img==='cinema'?3:w.img==='yujian'?2:4;document.querySelector('#detailBody').innerHTML=(markProjects[w.img] || ["ui","suyou"].includes(w.img))?reviewMore(w):w.img==="museum"?postcardCase():wayfindingPages[w.img]?wayfindingCase(w):w.img==="yujian"?fieldCase():w.img==="nushu"?nushuExhibit():studies[w.img]?studyCase(w):w.img==='pear'?pearCase():w.img==='suyou'?'<header class="screening-title"><small>短片放映 / 07:47</small><h2>溯游</h2></header><video controls autoplay playsinline preload="metadata" poster="assets/hover-film.webp" src="assets/suyou.mp4"></video>':'<span class="label">'+w.type+' / PROJECT 0'+(i+1)+'</span><h2>'+w.name+'</h2><p>'+w.desc+'</p><img src="assets/'+w.img+('.jpg')+'" class="'+('')+'" alt="'+w.name+'">'+Array.from({length:count},(_,j)=>'<img loading="lazy" src="assets/'+w.img+'-'+(j+1)+'.jpg" alt="'+w.name+' 展示 '+(j+1)+'">').join('');showDetailAtTop();document.body.style.overflow='hidden';if(w.img==='ui')bindGenePrototype(document.querySelector('#detailBody'));if(w.img==='yujian')bindField();if(w.img==='nushu')bindNushu()}function render(f='all'){grid.innerHTML='';works.forEach((w,i)=>{if(f!=='all'&&w.type!==f)return;let b=document.createElement('button');b.className='project project-'+w.img;b.setAttribute('aria-label',w.name+' · '+w.type);b.innerHTML='<div class="image-wrap">'+gridCover(w)+' <span class="view-project">'+(w.img==='suyou'?'WATCH FILM':'VIEW PROJECT')+' ↗</span></div><div class="project-meta"><h3>'+w.name+'</h3><span>'+w.type+' / '+String(i+1).padStart(2,'0')+'</span></div>';b.onclick=()=>{b.focus({preventScroll:true});openProject(i)};grid.append(b)})}render();document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x.classList.toggle('active',x===b))));render(b.dataset.filter)});const dialog=document.querySelector('#detail');document.querySelector('.close').onclick=closeProjectMotion;dialog.addEventListener('cancel',event=>{event.preventDefault();closeProjectMotion()});dialog.addEventListener('close',()=>{dialog.querySelector('video')?.pause();document.body.style.overflow='';previousFocus?.focus({preventScroll:true});if(location.hash==="#yujian-prints")history.replaceState(null,"",location.href.split("#")[0])});dialog.onclick=e=>{if(e.target===dialog)closeProjectMotion()};const menu=document.querySelector('#menu'),mb=document.querySelector('#menuButton');function toggleMenu(open){menu.hidden=!open;mb.setAttribute('aria-expanded',open);mb.innerHTML=open?'CLOSE <span>−</span>':'MENU <span>＋</span>'}mb.onclick=()=>toggleMenu(menu.hidden);menu.querySelectorAll('a').forEach(a=>a.onclick=()=>toggleMenu(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
 
 const directory = document.querySelector('.disciplines');
 directory.querySelectorAll('[data-discipline]').forEach(link => {
@@ -165,7 +161,7 @@ exhibits.forEach(([name, file, project], slot) => {
   button.style.setProperty('--angle', slot * 360 / exhibits.length + 'deg');
   button.setAttribute('aria-label', '查看' + name);
   const img = document.createElement('img');
-  img.src = 'assets/' + file;
+  img.loading='lazy';img.src = 'assets/' + file;
   img.alt = name;
   if (file.endsWith('-mark.png') && project !== 'moxie') img.className = 'ink-mark';
   button.append(img);
@@ -207,21 +203,207 @@ document.querySelector('#detailBody').addEventListener('click', event => {
   if (target) document.getElementById(target.dataset.studyTarget)?.scrollIntoView({block:'start'});
 });
 document.querySelector('#detail').addEventListener('close', event => {event.currentTarget.scrollTop = 0;});
-function fieldCase() {
+function fieldCase(){
  if(window.yujianDesign)return window.yujianDesign;
  const [prints,movies,,poems]=collections.yujian;
- const image=(file,alt)=>`<img loading="lazy" src="assets/${file}" alt="${alt}">`;
- return `<article class="fieldwork"><header class="upward-intro"><div class="upward-stage"><div class="upward-frame">${image('upward-photo.webp','抬头拍到的电线与路灯')}${image('field-60.webp','从街景提取的蓝色路灯')}</div><h2>${image('upward-title.webp','隅见集')}</h2><em>Glimpses<br>from the Edge</em><p>电线切开天空，<br>蓝色却还是很完整。</p></div></header>
- <section class="observation"><small>田野记录 ／ 项目缘起</small><h3>街角的观察记录</h3><p>赶路时，我们看见路锥就绕开，却很少留意它旁边的砖缝里长了什么。城市生活越快，这种没有目的的观看就越少。《隅见集》是我的毕业设计，也是一次邀请人重新留意身边角落的广告活动。<br><br>我在旧社区和校园边缘拍下那些容易走过的地方。观众可以循着一张照片展开折页，也可以只挑一句诗带走。展览留给每个人的，是自己决定在哪里停一会儿的时间。</p><div class="notes-grid"><figure>${image('survey-30.webp','窗边的绿枝')}<figcaption>窗边的绿枝</figcaption></figure><figure>${image('survey-34.webp','墙上的格栅')}<figcaption>墙上的格栅</figcaption></figure><figure>${image('survey-23.webp','铺砖间的草')}<figcaption>铺砖间的草</figcaption></figure><figure>${image('survey-15.webp','小店门前的色块')}<figcaption>小店门前的色块</figcaption></figure><figure>${image('survey-11.webp','路边的锥筒')}<figcaption>路边的锥筒</figcaption></figure><figure>${image('survey-31.webp','砖墙上的痕迹')}<figcaption>砖墙上的痕迹</figcaption></figure><figure>${image('survey-3.webp','旧墙与窗')}<figcaption>旧墙与窗</figcaption></figure><figure>${image('survey-28.webp','落在墙上的光影')}<figcaption>落在墙上的光影</figcaption></figure></div><div class="field-method"><h4>从现场到纸上</h4><p>我在街头墙面、旧社区和校园边缘拍摄，先留下现场原貌，再从照片里提取轮廓和色块。采集时写下的观察笔记经过删减，每张散页只留一句，让图像和文字一起指向一个具体的发现。</p><h4>把顺序交给观众</h4><p>折页让照片、图形和短诗沿折痕一格格展开。到了展览现场，观众可以挑选散页，亲手打孔、穿环。谁先看见树影，谁记住一面墙，最后都会体现在各自装订的诗集里。</p></div></section>
- <section class="skyline" aria-label="天空下的海报"><div class="clothesline">${prints.slice(1).map((f,i)=>`<figure class="hung print" style="--delay:-${i*1.7}s">${image(f,'隅见集静态海报 '+(i+1))}</figure>`).join('')}</div></section>
+ const image=(file,alt)=>{
+  const size=file==='survey-34.webp'?'width="562" height="1000"':file.startsWith('survey-')?'width="1080" height="608"':'';
+  return `<img loading="lazy" decoding="async" ${size} src="assets/${file}" alt="${alt}">`;
+ };
+ const marks={
+  open:'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6',
+  next:'M3 12h18m-7-7 7 7-7 7', prev:'M21 12H3m7 7-7-7 7-7',
+  down:'M12 3v18m7-7-7 7-7-7', close:'M5 5l14 14M19 5 5 19'
+ };
+ const icon=name=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="${marks[name]}"/></svg>`;
+ const shots={
+  grove:[[768,1200,1920],'树下的海报','三张海报悬在树下，最前面一张被风吹起。'],
+  line:[[768,1536,2520],'树下的海报，近景','晾绳上的三张海报，从左到右是植物、路灯和街头小物。'],
+  wall:[[480,840,1280],'《墙上有什么》','红砖墙上的第四张海报，纸面上印着砖块、算式和绿枝。'],
+  brick:[[768,1536,2520],'《墙上有什么》，远景','整面红砖墙和贴在墙上的海报。'],
+  hands:[[600,1020,1536],'手中的折页','双手拉开折页，路灯、扭蛋机和路锥的图形沿着折痕排开。'],
+  books:[[600,1020,1536],'上下两册','石板上错开摆放的两册折页，分别展开上册的正面和下册的背面。']
+ };
+ const photo=(key,sizes,hidden=false)=>{
+  const [widths,title,alt]=shots[key],file=w=>`assets/yujian-${key}-${w}.webp`;
+  const width=widths[1],height=key==='wall'?width*1.5:width*2/3;
+  return `<button type="button" class="field-photo" data-field-full="${file(widths.at(-1))}" data-caption="${title}" aria-label="放大${title}" aria-haspopup="dialog"${hidden?' hidden':''}>
+   <img loading="lazy" decoding="async" draggable="false" width="${width}" height="${height}" sizes="${sizes}" srcset="${widths.map(w=>`${file(w)} ${w}w`).join(', ')}" src="${file(width)}" alt="${alt}">
+   <span class="field-expand">${icon('open')}放大</span>
+  </button>`;
+ };
+ const titles=['遗忘的角落','向上看','春日取景器','墙上有什么'];
+ const scene=`<section class="field-prints" id="yujian-prints" tabindex="-1" aria-label="海报实拍与原稿">
+  <header class="print-title"><div>隅见集 <i>In Situ</i></div><span>观察力唤醒运动<br>系列海报与折页</span></header><figure class="field-scene">
+   ${photo('grove','100vw')}${photo('line','100vw',true)}
+   <figcaption>
+    <span>树下的三张海报</span>
+    <div class="field-views" role="group" aria-label="拍摄距离"><button type="button" aria-pressed="true">全景</button><button type="button" aria-pressed="false">近景</button></div>
+   </figcaption>
+  </figure>
+  <div class="field-proof">
+   <figure class="field-wall">
+    ${photo('wall','(max-width: 700px) 84vw, 43vw')}
+    <figcaption>《墙上有什么》<button type="button" data-field-full="assets/yujian-brick-${shots.brick[0].at(-1)}.webp" data-caption="${shots.brick[1]}" data-alt="${shots.brick[2]}" aria-haspopup="dialog">看整面墙 ${icon('open')}</button></figcaption>
+   </figure>
+   <div class="field-originals">
+    <h3>海报原稿</h3>
+    <div>${prints.slice(1).map((file,i)=>`<button type="button" data-field-full="assets/${file}" data-caption="海报原稿《${titles[i]}》" aria-label="放大《${titles[i]}》原稿" aria-haspopup="dialog">
+     <img loading="lazy" decoding="async" width="1202" height="1700" src="assets/${file}" alt="《${titles[i]}》原稿">
+     <span>${titles[i]}${icon('open')}</span>
+    </button>`).join('')}</div>
+   </div>
+  </div>
+ </section>`;
+ const folds=['春日取景器 · 角落植物','遗忘的角落 · 墙上有什么'].map((title,i)=>`
+  <div class="field-spread">
+   <figure class="field-page">
+    ${photo(i?'hands':'books','(max-width: 800px) 90vw, 47vw')}
+    <figcaption>${i?'沿着折痕，照片和图形交替出现。':'上册正面与下册背面'}</figcaption>
+   </figure>
+   <figure class="volume">
+    <figcaption><span><small>${i?'下册':'上册'}</small> ${title}</span>
+     <button type="button" class="field-read"><span>展开折页</span><span>放大阅读</span><span>缩小</span></button>
+    </figcaption>
+    <div class="reader"><button class="accordion-paper" aria-label="展开或缩放《${title}》" aria-expanded="false">${Array.from({length:10},()=>'<i></i>').join('')}</button></div>
+    <div class="paper-actions" hidden>
+     <button class="turn-paper">看背面 ↻</button>
+     <button class="close-paper">合起</button>
+     <button type="button" class="field-scroll" aria-label="向左读折页">${icon('prev')}</button>
+     <button type="button" class="field-scroll" aria-label="向右读折页">${icon('next')}</button>
+    </div>
+    ${image('concertina-'+(2*i)+'.webp','正面原稿')}${image('concertina-'+(2*i+1)+'.webp','背面原稿')}
+   </figure>
+  </div>`).join('');
+ const viewer=`<dialog class="field-viewer" aria-label="隅见集大图">
+  <div class="field-toolbar">
+   <span class="field-description" aria-live="polite" aria-atomic="true"></span>
+   <button type="button" class="field-zoom">放大细节</button>
+   <button type="button" class="field-dismiss" aria-label="关闭大图" autofocus>${icon('close')}</button>
+  </div>
+  <div class="field-viewport"><button type="button" class="field-enlarge" aria-label="放大细节"><img alt="" draggable="false"></button></div>
+  <div class="field-paging">
+   <button type="button" aria-label="上一张">${icon('prev')}</button>
+   <span></span>
+   <button type="button" aria-label="下一张">${icon('next')}</button>
+  </div>
+ </dialog>`;
+ return `<article class="fieldwork"><header class="upward-intro"><div class="upward-stage"><div class="upward-frame">${image('upward-photo.webp','抬头拍到的电线与路灯')}${image('field-60.webp','从街景提取的蓝色路灯')}</div><h2>${image('upward-title.webp','隅见集')}</h2><em>Glimpses<br>from the Edge</em><p>电线切开天空，<br>蓝色却还是很完整。</p><button type="button" class="field-jump">看海报实拍 ${icon('down')}</button></div></header>
+ <section class="observation"><h3>街角的观察记录</h3><p>每天绕过的路锥旁，砖缝里长出了什么？<br>做毕业设计《隅见集》时，我带着相机走进旧社区和校园边缘，拍下那些常常一走而过的角落。</p><div class="notes-grid"><figure>${image('survey-30.webp','窗边的绿枝')}<figcaption>窗边的绿枝</figcaption></figure><figure>${image('survey-34.webp','墙上的格栅')}<figcaption>墙上的格栅</figcaption></figure><figure>${image('survey-23.webp','铺砖间的草')}<figcaption>铺砖间的草</figcaption></figure><figure>${image('survey-15.webp','小店门前的色块')}<figcaption>小店门前的色块</figcaption></figure><figure>${image('survey-11.webp','路边的锥筒')}<figcaption>路边的锥筒</figcaption></figure><figure>${image('survey-31.webp','砖墙上的痕迹')}<figcaption>砖墙上的痕迹</figcaption></figure><figure>${image('survey-3.webp','旧墙与窗')}<figcaption>旧墙与窗</figcaption></figure><figure>${image('survey-28.webp','落在墙上的光影')}<figcaption>落在墙上的光影</figcaption></figure></div><div class="field-method"><h4>从现场到纸上</h4><p>我从照片里提取轮廓和色块。路灯、电线、墙头的绿枝，一样样出现在海报和折页上。</p><h4>把顺序交给观众</h4><p>我把每段观察笔记删到只留一句。展览现场，观众自己挑选散页，打孔、穿环，装订成一本随身诗集。</p></div></section>
+ ${scene}
  <section class="motion-gallery"><h3>流动的街角</h3><div>${movies.slice(1).map((f,i)=>`<button aria-label="重播动态海报 ${i+1}"><video muted playsinline preload="metadata" src="assets/${f}"></video></button>`).join('')}</div></section>
- <section class="fold-library"><h3>沿折痕阅读</h3><p>拉开纸边，点击纸面可放大阅读。每册各有正反两面。</p>${['春日取景器 · 角落植物','遗忘的角落 · 墙上有什么'].map((title,i)=>`<figure class="volume"><figcaption><small>${i?'下册':'上册'}</small> ${title}</figcaption><div class="reader"><button class="accordion-paper" aria-label="拉开${title}" aria-expanded="false">${Array.from({length:10},()=>'<i></i>').join('')}</button></div><div class="paper-actions" hidden><button class="turn-paper">看背面 ↻</button><button class="close-paper">合起 ↤</button></div>${image('concertina-'+(2*i)+'.webp','正面原稿')}${image('concertina-'+(2*i+1)+'.webp','背面原稿')}</figure>`).join('')}</section>
- <section><h3>随身诗集</h3><p>亲手装订一本街角诗集。按你想读的顺序选页，再挑一个挂件。</p><h4>挑诗页 <small>可多选，再点一次取消</small></h4><div class="poem-strip">${poems.slice(1).map((f,i)=>`<button aria-pressed="false" aria-label="选择第 ${i+1} 页">${image(f,'诗页 '+(i+1))}<span>＋ 第  页</span></button>`).join('')}</div><h4>挑挂件</h4><div class="pair-picker" aria-label="选择挂件">${['紫环 ／ 花与岩面','绿环 ／ 树与椅子','蓝环 ／ 水箱'].map((name,i)=>`<button aria-pressed="${!i}">${image('pair-'+i+'.webp',name)}<span>${name}</span></button>`).join('')}</div><button class="bind" disabled>把诗页串上钥匙扣</button> <output aria-live="polite">已选 0 页</output><div class="charm-stage"><button class="book" hidden aria-label="翻到下一页"><b class="chain"></b><img alt="已装订诗页"></button><figure class="desk-pair">${image('pair-0.webp','紫环双片挂件')}<figcaption>紫环 ／ 花与岩面</figcaption></figure></div></section>
- <section><h3>街角贴纸</h3><p>揭下喜欢的图形，拖到作品页任意位置。靠近屏幕上下边缘可以边拖边滚动。</p><div class="sheet sticker-folio">${Array.from({length:16},(_,i)=>`<button aria-label="移动第 ${i+1} 枚贴纸" style="--tilt:${(i*7)%15-7}deg">${image('field-'+(55+i)+'.webp','')}</button>`).join('')}</div><button class="reset-stickers">收回贴纸 ↶</button></section></article>`;
+ <section class="fold-library"><h3>沿折痕阅读</h3><p>向右拉开纸边，或点开一册。展开后能放大、翻面。</p>${folds}</section>
+ <section><h3>随身诗集</h3><p>亲手装订一本街角诗集。按你想读的顺序选页，再挑一个挂件。</p><h4>挑诗页 <small>可多选，再点一次取消</small></h4><div class="poem-strip">${poems.slice(1).map((f,i)=>`<button aria-pressed="false" aria-label="选择第 ${i+1} 页">${image(f,'诗页 '+(i+1))}<span>＋ 第 ${i+1} 页</span></button>`).join('')}</div><h4>挑挂件</h4><div class="pair-picker" aria-label="选择挂件">${['紫环 ／ 花与岩面','绿环 ／ 树与椅子','蓝环 ／ 水箱'].map((name,i)=>`<button aria-pressed="${!i}">${image('pair-'+i+'.webp',name)}<span>${name}</span></button>`).join('')}</div><button class="bind" disabled>把诗页串上钥匙扣</button> <output aria-live="polite">已选 0 页</output><div class="charm-stage"><button class="book" hidden aria-label="翻到下一页"><b class="chain"></b><img alt="已装订诗页"></button><figure class="desk-pair">${image('pair-0.webp','紫环双片挂件')}<figcaption>紫环 ／ 花与岩面</figcaption></figure></div></section>
+ <section><h3>街角贴纸</h3><p>揭下喜欢的图形，拖到作品页任意位置。靠近屏幕上下边缘可以边拖边滚动。</p><div class="sheet sticker-folio">${Array.from({length:16},(_,i)=>`<button aria-label="移动第 ${i+1} 枚贴纸" style="--tilt:${(i*7)%15-7}deg">${image('field-'+(55+i)+'.webp','')}</button>`).join('')}</div><button class="reset-stickers">收回贴纸 ↶</button></section>
+ ${viewer}</article>`;
 }
 function bindField(){
  const root=document.querySelector('.fieldwork'),q=s=>root.querySelector(s);
  const dialog=root.closest('dialog');
+ const viewer=q('.field-viewer');
+ if(viewer){
+  const prints=q('#yujian-prints'),scene=q('.field-scene');
+  const angles=[...scene.querySelectorAll('.field-photo')],options=[...scene.querySelectorAll('.field-views button')];
+  q('.field-jump').onclick=()=>{
+   prints.focus({preventScroll:true});
+   prints.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  };
+  function angle(index){
+   const focus=angles.includes(document.activeElement);
+   angles.forEach((button,i)=>{button.hidden=i!==index;options[i].setAttribute('aria-pressed',String(i===index))});
+   if(focus)angles[index].focus({preventScroll:true});
+  }
+  options.forEach((button,i)=>button.onclick=()=>angle(i));
+  scene.onkeydown=event=>{
+   if(!['ArrowLeft','ArrowRight'].includes(event.key))return;
+   event.preventDefault();
+   const index=angles[0].hidden?0:1;
+   angle(index);
+   if(options.includes(document.activeElement))options[index].focus({preventScroll:true});
+  };
+
+  const items=[...root.querySelectorAll('[data-field-full]')];
+  const stage=q('.field-viewport'),enlarge=q('.field-enlarge'),large=enlarge.querySelector('img');
+  const zoom=q('.field-zoom'),caption=q('.field-description'),count=q('.field-paging span');
+  let current=0,trigger=null;
+  function setZoom(active,event){
+   const rect=enlarge.getBoundingClientRect();
+   const atImage=active&&event?.target===large&&event.detail;
+   const x=atImage?(event.clientX-rect.left)/rect.width:.5;
+   const y=atImage?(event.clientY-rect.top)/rect.height:.5;
+   stage.classList.toggle('field-zoomed',active);
+   zoom.textContent=active?'适应屏幕':'放大细节';
+   enlarge.setAttribute('aria-label',zoom.textContent);
+   stage.scrollLeft=x*enlarge.offsetWidth-stage.clientWidth/2;
+   stage.scrollTop=y*enlarge.offsetHeight-stage.clientHeight/2;
+  }
+  function showItem(index){
+   current=(index+items.length)%items.length;
+   const item=items[current],thumb=item.querySelector('img');
+   setZoom(false);
+   count.textContent=`${current+1} / ${items.length}`;
+   caption.textContent=item.dataset.caption;
+   large.alt=thumb?.alt||item.dataset.alt;
+   large.style.visibility='hidden';
+   if(document.activeElement===zoom||document.activeElement===enlarge)q('.field-dismiss').focus({preventScroll:true});
+   zoom.disabled=enlarge.disabled=true;
+   large.onload=()=>{
+    enlarge.style.setProperty('--ratio',String(large.naturalWidth/large.naturalHeight));
+    large.style.visibility='';
+    zoom.disabled=enlarge.disabled=false;
+   };
+   large.onerror=()=>{
+    if(thumb?.currentSrc&&large.src!==thumb.currentSrc){large.src=thumb.currentSrc;return}
+    caption.textContent='图片加载失败，请切换后重试';
+   };
+   large.src=item.dataset.fieldFull;
+  }
+  items.forEach((button,i)=>button.onclick=()=>{
+   trigger=button;
+   viewer.showModal();
+   showItem(i);
+  });
+  zoom.onclick=enlarge.onclick=event=>setZoom(!stage.classList.contains('field-zoomed'),event);
+  q('.field-dismiss').onclick=()=>viewer.close();
+  q('.field-paging button:first-child').onclick=()=>showItem(current-1);
+  q('.field-paging button:last-child').onclick=()=>showItem(current+1);
+  viewer.onkeydown=event=>{
+   if(event.key==='Escape'){event.stopPropagation();return}
+   if(event.altKey||event.ctrlKey||event.metaKey)return;
+   if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+    event.preventDefault();
+    showItem(current+(event.key==='ArrowRight'?1:-1));
+   }
+  };
+  viewer.oncancel=event=>{event.preventDefault();event.stopPropagation();viewer.close()};
+  viewer.onclose=()=>{
+   if(dialog.open&&!viewer.open)trigger?.focus({preventScroll:true});
+  };
+  dialog.addEventListener('close',()=>{if(viewer.open)viewer.close()},{once:true});
+
+  function swipe(target,step){
+   let start,ignoreUntil=0;
+   target.onpointerdown=event=>{
+    if(!event.isPrimary||event.button!==0||target.classList.contains('field-zoomed')){start=null;return}
+    start={x:event.clientX,y:event.clientY,id:event.pointerId};
+   };
+   target.onpointercancel=()=>{start=null};
+   target.onpointerup=event=>{
+    if(!start||event.pointerId!==start.id)return;
+    const dx=event.clientX-start.x,dy=event.clientY-start.y;
+    start=null;
+    if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.5){
+     ignoreUntil=performance.now()+400;
+     step(dx<0?1:-1);
+    }
+   };
+   target.addEventListener('click',event=>{
+    if(event.detail&&performance.now()<ignoreUntil){event.preventDefault();event.stopImmediatePropagation()}
+   },true);
+  }
+  swipe(scene,()=>angle(angles[0].hidden?0:1));
+  swipe(stage,delta=>showItem(current+delta));
+ }
  const clips=[...root.querySelectorAll('.motion-gallery video')];
  const replay=v=>{if(v.readyState)v.currentTime=0;v.play().catch(()=>{})};
  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
@@ -230,7 +412,21 @@ function bindField(){
  }),{threshold:.45});
  clips.forEach(v=>{observer.observe(v);v.parentNode.onpointerenter=()=>replay(v);v.parentNode.onclick=()=>replay(v)});
  dialog.addEventListener('close',()=>{observer.disconnect();clips.forEach(v=>v.pause())},{once:true});
- root.querySelectorAll('.volume').forEach(bindVolume);
+ root.querySelectorAll('.volume').forEach(volume=>{
+  bindVolume(volume);
+  const read=volume.querySelector('.field-read');
+  if(!read)return;
+  const paper=volume.querySelector('.accordion-paper'),reader=volume.querySelector('.reader');
+  read.onclick=()=>paper.click();
+  function pan(direction){reader.scrollLeft+=direction*reader.clientWidth*.75}
+  volume.querySelectorAll('.field-scroll').forEach((button,i)=>button.onclick=()=>pan(i?1:-1));
+  volume.querySelector('.close-paper').addEventListener('click',()=>read.focus({preventScroll:true}));
+  volume.addEventListener('keydown',event=>{
+   if(paper.getAttribute('aria-expanded')==='false'||!['ArrowLeft','ArrowRight'].includes(event.key))return;
+   event.preventDefault();
+   pan(event.key==='ArrowLeft'?-1:1);
+  });
+ });
  const pairButtons=[...root.querySelectorAll('.pair-picker button')];
  pairButtons.forEach(b=>b.onclick=()=>{const img=b.querySelector('img'),figure=q('.desk-pair');figure.querySelector('img').src=img.src;syncCharm();figure.querySelector('img').alt=img.alt;figure.querySelector('figcaption').textContent=img.alt;pairButtons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
  const selected=[],bind=q('.bind'),book=q('.book'),status=q('output');let page=0;
@@ -523,3 +719,17 @@ function bindGenePrototype(root) {
     new MutationObserver(updateCount).observe(list, { childList: true });
   }
 }
+document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.classList.contains('active'))));
+function photoRoute(){
+  if(location.hash !== '#yujian-prints') return;
+  if(!dialog.open) openProject(0);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    const el=document.getElementById('yujian-prints');
+    if(el && dialog.open){el.focus({preventScroll:true});dialog.scrollTop+=el.getBoundingClientRect().top-dialog.getBoundingClientRect().top}
+  }));
+}
+window.addEventListener('hashchange',()=>{
+ if(location.hash!=='#yujian-prints' && dialog.open) closeProjectMotion();
+ else photoRoute();
+});
+photoRoute();

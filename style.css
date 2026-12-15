@@ -704,3 +704,4 @@ dialog:has(.study),dialog:has(.screening-title){padding:0}.study{--paper:#f4f2eb
  .studio-note .bio-photo {width:42%;margin-bottom:24px}
 }
 .contact-lines small[lang=en]{display:inline-block;min-width:4ch;font:500 12px/1.4 Consolas,monospace;letter-spacing:.07em}
+@media(max-width:760px){.reference-hero .film-column[data-column="2"] .film-info{bottom:55px;right:100px}}
